@@ -3,7 +3,11 @@ name: HOL Plugin Scanner
 # Required by the awesome-codex-plugins listing: the plugin scanner must run in
 # CI. Third-party action pinned to a commit SHA (not a moving tag) for
 # supply-chain safety. Text output only, no SARIF upload, so the job needs no
-# elevated permissions.
+# elevated permissions. The action pins its own scanner version and that
+# version's sha256 in scanner-version.txt and scanner-sha256.txt, so a stale pin
+# here can name a release PyPI no longer has: the July pin asked for
+# plugin-scanner==2.0.1114 and the job failed at install. Move the pin to a
+# release whose scanner-version.txt still resolves on PyPI.
 
 on:
   push:
@@ -20,7 +24,7 @@ jobs:
     steps:
       - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683  # v4.2.2
       - name: HOL Plugin Scanner
-        uses: hashgraph-online/ai-plugin-scanner-action@ad321a9ec1bd2973f2783cd41f1082f4a9ac90b1  # v1
+        uses: hashgraph-online/ai-plugin-scanner-action@6ed3f34b07bbd674da934c532cc7473ab6365d29  # v1.2.821
         with:
           plugin_dir: "."
           mode: scan
